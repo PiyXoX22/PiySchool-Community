@@ -13,7 +13,6 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KepsekQuickActionController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Public\LandingController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SchoolSettingsController;
 use App\Http\Controllers\TutorialController;
@@ -22,8 +21,8 @@ use App\Http\Controllers\UserController;
 use App\Modules\Academic\Controllers\ParentController;
 use Illuminate\Support\Facades\Route;
 
-// Public Landing Page for PiySchool Community Edition (Single-School Open Source)
-Route::get('/', [LandingController::class, 'index'])->name('landing');
+// Redirect the root URL directly to the login page (or dashboard if already signed in)
+Route::get('/', fn () => redirect()->route(session('logged_in') ? 'dashboard' : 'login'))->name('landing');
 
 // Multi-Language Switcher & JSON Translation Dictionary (ID / EN / ZH / FR / ES / RU)
 Route::match(['get', 'post'], '/lang/{locale}', [LanguageController::class, 'switch'])

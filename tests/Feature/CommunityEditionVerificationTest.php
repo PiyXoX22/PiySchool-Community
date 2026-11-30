@@ -31,16 +31,14 @@ class CommunityEditionVerificationTest extends TestCase
     }
 
     /**
-     * Verify that the public landing, login, and forgot-password pages render with HTTP 200.
+     * Verify that the root URL redirects directly to login and the login/forgot-password pages render with HTTP 200.
      *
      * @return void
      */
     public function test_public_landing_and_login_pages_render_without_errors(): void
     {
-        // Confirm the public landing page shows the Community Edition branding.
-        $this->get('/')
-            ->assertStatus(200)
-            ->assertSee('PiySchool Community');
+        // Confirm visiting the root URL as a guest redirects immediately to the login portal.
+        $this->get('/')->assertRedirect(route('login'));
 
         // Confirm the login screen renders cleanly.
         $this->get('/login')

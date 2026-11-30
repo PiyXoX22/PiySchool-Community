@@ -6,7 +6,7 @@
       - $errors: Laravel validation errors (first error passed to toast hook).
       - old('username'): Retains the entered email address after a failed login attempt.
     Main User Actions:
-      - Switch UI language or return to the public landing page.
+      - Switch UI language via the top-right language switcher.
       - Enter email and password (validated in real time before submission).
       - Toggle password visibility (accent-aware icon tinting).
       - Navigate to the Forgot Password page or submit credentials to log in.
@@ -230,16 +230,15 @@
 
             <div class="w-full max-w-md fade-in">
 
-                {{-- Top Navigation Bar: Back to Landing Page Link & Public Language Switcher --}}
+                {{-- Top Bar: Application Brand Identity & Public Language Switcher --}}
                 <div class="mb-8 flex items-center justify-between gap-3">
-                    <a href="{{ route('landing') }}"
-                        class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-brand-500 transition">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
-                            </path>
-                        </svg>
-                        <span>{{ __('Kembali ke Beranda') }}</span>
-                    </a>
+                    <div class="inline-flex items-center gap-2.5">
+                        <img src="{{ asset('assets/logo.png') }}" alt="PiySchool Community" class="w-8 h-8 rounded-lg object-contain">
+                        <div class="leading-tight">
+                            <span class="block text-sm font-bold text-gray-900">PiySchool Community</span>
+                            <span class="block text-[11px] text-gray-400 font-medium">Portal Sekolah v1.0</span>
+                        </div>
+                    </div>
                     @include('partials.language_switcher', ['variant' => 'public'])
                 </div>
 
