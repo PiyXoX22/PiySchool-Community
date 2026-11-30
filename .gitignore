@@ -1,0 +1,88 @@
+# Dependencies
+/vendor/
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Sensitive Files
+.env
+.env.*
+!.env.example
+!.env.testing
+auth.json
+*.key
+*.pem
+*.crt
+
+# Laravel Storage & Framework
+/storage/*.key
+/storage/oauth-*.key
+/storage/app/backups/
+/storage/app/exports/
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+!storage/framework/cache/data/.gitignore
+!storage/framework/sessions/.gitignore
+!storage/framework/testing/.gitignore
+!storage/framework/views/.gitignore
+!storage/logs/.gitignore
+/storage/pail
+/storage/debugbar/
+/storage/clockwork/
+/storage/scratch_archive/
+
+# Public & Build Assets
+/public/storage
+/public/hot
+/public/build
+bootstrap/compiled.php
+
+# Local Databases & Dumps
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+database/*.sqlite
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# Testing & Coverage
+.phpunit.result.cache
+.phpunit.cache/
+.pest/
+coverage/
+
+# Scratch & Temporary Files
+*.log
+*.tmp
+/test_*.php
+/verify_*.php
+
+# IDE & Editor
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.phpactor.json
+.fleet/
+
+# OS Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

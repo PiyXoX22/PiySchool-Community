@@ -1,0 +1,302 @@
+{{--
+    Academic Years Index Page
+    Purpose: Displays a searchable, sortable, and paginated list of academic years (active and archived).
+    Key variables:
+      - $academicYears (LengthAwarePaginator): Paginated list of AcademicYear models (id, name, status).
+      - request('search'), request('sort'), request('direction'): Current query string filters and sort state.
+      - accentColor, accentClasses (Alpine.js globals from layouts.app): Dynamic theme styling.
+    Main user actions:
+      - Search academic years by name or reset the search filter.
+      - Sort table rows by academic year name or status.
+      - Create a new academic year, edit an existing one, delete a record, or export a PDF report.
+--}}
+@extends('layouts.app')
+
+@section('content')
+
+    {{-- Main Page Container --}}
+    <div class="p-4 sm:p-6 lg:p-8 transition-colors duration-300">
+
+        {{-- Top Header: Main Title & Breadcrumb --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Tahun Ajaran
+                </h1>
+            </div>
+
+            {{-- Breadcrumb Trail --}}
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <a href="{{ route('dashboard') }}" class="hover:text-slate-800 dark:hover:text-slate-200 transition">
+                    Dashboard
+                </a>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                    stroke="currentColor" class="w-3 h-3 text-slate-400 dark:text-slate-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                </svg>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">
+                    Tahun Ajaran
+                </span>
+            </div>
+        </div>
+
+
+        {{-- Main Table Card Container --}}
+        <div
+            class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden transition-colors duration-300">
+
+            {{-- Card Header: Section Title & Primary Action Buttons --}}
+            <div
+                class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-5 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    {{-- Header Icon Box --}}
+                    <div class="w-11 h-11 rounded-xl flex-shrink-0 flex items-center justify-center transition-colors duration-200"
+                        :class="accentClasses[accentColor].activeBg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" :class="accentClasses[accentColor].text"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-100 leading-none">
+                            Data Tahun Ajaran
+                        </h2>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            Kelola data administrasi tahun akademik aktif dan arsip.
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Action Buttons: Create & Universal PDF Export --}}
+                <div class="flex items-center gap-2.5">
+                    {{-- Add New Academic Year Button --}}
+                    <a href="{{ route('academic-years.create') }}"
+                        class="flex items-center justify-center gap-2 px-4 h-10 rounded-xl text-sm font-semibold text-white transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+                        :class="accentClasses[accentColor].bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5" />
+                        </svg>
+                        <span>Tambah</span>
+                    </a>
+                    
+                    {{-- Export PDF Button (Handled via background export queue) --}}
+                    <a href="{{ route('export.pdf.universal', ['model' => 'AcademicYear']) }}" data-queue-export="true" data-export-title="Rekapitulasi Tahun Akademik (PDF)"
+                        class="flex items-center justify-center gap-2 px-4 h-10 rounded-xl text-sm font-semibold text-white transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+                        :class="accentClasses[accentColor].bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Cetak PDF</span>
+                    </a>
+                </div>
+            </div>
+
+            {{-- Search Filter Bar --}}
+            <div class="p-5 bg-slate-50/50 dark:bg-slate-800/10 border-b border-slate-100 dark:border-slate-800">
+                <form method="GET" action="{{ route('academic-years.index') }}">
+                    <div class="flex gap-3">
+                        <div class="relative w-full max-w-xs">
+                            <span
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 dark:text-slate-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" class="w-4 h-4">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.604 10.604Z" />
+                                </svg>
+                            </span>
+                            <input type="text" name="search" value="{{ request('search') }}"
+                                placeholder="Cari tahun ajaran (contoh: 2025/2026)"
+                                class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl py-2 pl-9 pr-4 text-xs text-slate-600 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        </div>
+                        <button type="submit"
+                            class="px-4 py-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition">
+                            Cari
+                        </button>
+                        {{-- Show Reset link only when a search query is active --}}
+                        @if(request('search'))
+                            <a href="{{ route('academic-years.index') }}"
+                                class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-semibold rounded-xl hover:bg-slate-50 transition">
+                                Reset
+                            </a>
+                        @endif
+                    </div>
+                </form>
+            </div>
+
+            {{-- Academic Years Data Table --}}
+            <div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800">
+                        <tr>
+                            <th
+                                class="px-5 py-3.5 text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wider w-16 text-center">
+                                No</th>
+
+                            {{-- Sortable Column Header: Academic Year Name --}}
+                            <th class="px-5 py-3.5 text-xs font-bold tracking-wider text-center">
+                                <a href="{{ route('academic-years.index', array_merge(request()->except('page'), [
+        'sort' => 'name',
+        'direction' => request('sort') == 'name' && request('direction') == 'asc' ? 'desc' : 'asc'
+    ])) }}" class="group inline-flex items-center justify-center gap-1.5 transition mx-auto"
+                                    :class="accentColor && '{{ request('sort') }}' == 'name' ? accentClasses[accentColor].text : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'">
+                                    <span>Nama Tahun Ajaran</span>
+                                    @if(request('sort') == 'name')
+                                        @if(request('direction') == 'asc')
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                            </svg>
+                                        @else
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            </svg>
+                                        @endif
+                                    @else
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor"
+                                            class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m8.25 15 3.75 3.75L15.75 15m-7.5-6 3.75-3.75L15.75 9" />
+                                        </svg>
+                                    @endif
+                                </a>
+                            </th>
+
+                            {{-- Sortable Column Header: Active Status --}}
+                            <th class="px-5 py-3.5 text-xs font-bold tracking-wider text-center">
+                                <a href="{{ route('academic-years.index', array_merge(request()->except('page'), [
+        'sort' => 'status',
+        'direction' => request('sort') == 'status' && request('direction') == 'asc' ? 'desc' : 'asc'
+    ])) }}" class="group inline-flex items-center justify-center gap-1.5 transition mx-auto"
+                                    :class="accentColor && '{{ request('sort') }}' == 'status' ? accentClasses[accentColor].text : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'">
+                                    <span>Status</span>
+                                    @if(request('sort') == 'status')
+                                        @if(request('direction') == 'asc')
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                                            </svg>
+                                        @else
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            </svg>
+                                        @endif
+                                    @else
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                            stroke="currentColor"
+                                            class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m8.25 15 3.75 3.75L15.75 15m-7.5-6 3.75-3.75L15.75 9" />
+                                        </svg>
+                                    @endif
+                                </a>
+                            </th>
+
+                            <th
+                                class="px-5 py-3.5 text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wider text-center w-28 sm:w-36">
+                                Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        @forelse($academicYears as $item)
+                            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition duration-150">
+                                {{-- Continuous Row Number Across Pages --}}
+                                <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400 font-medium text-center">
+                                    {{ $academicYears->firstItem() + $loop->index }}
+                                </td>
+                                <td class="px-5 py-3.5 text-center">
+                                    <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                                        {{ $item->name }}
+                                    </div>
+                                </td>
+                                {{-- Status Badge --}}
+                                <td class="px-5 py-3.5 text-center">
+                                    @if($item->status === 'active')
+                                        <span
+                                            class="inline-flex items-center bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-400 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+                                            Aktif
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex items-center bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+                                            Tidak Aktif
+                                        </span>
+                                    @endif
+                                </td>
+                                {{-- Row Action Buttons: Edit & Delete --}}
+                                <td class="px-5 py-3.5">
+                                    <div class="flex items-center justify-center gap-3.5 sm:gap-3">
+                                        {{-- Edit Record Link --}}
+                                        <a href="{{ route('academic-years.edit', $item->id) }}"
+                                            class="group p-1 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                                            title="Edit">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="2" stroke="currentColor"
+                                                class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition group-hover:scale-110">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125" />
+                                            </svg>
+                                        </a>
+
+                                        {{-- Delete Record Form with Confirmation Prompt --}}
+                                        <form action="{{ route('academic-years.destroy', $item->id) }}" method="POST"
+                                            class="inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                onclick="return confirm('Yakin ingin menghapus data ini? Semua semester terkait juga akan terpengaruh.')"
+                                                class="group p-1 text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                                                title="Hapus">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                    stroke-width="2" stroke="currentColor"
+                                                    class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition group-hover:scale-110">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            {{-- Empty Table State --}}
+                            <tr>
+                                <td colspan="4" class="text-center py-12 text-slate-400 dark:text-slate-500 text-sm">
+                                    Belum ada data tahun ajaran
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {{-- Pagination Summary & Links Footer --}}
+        <div
+            class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="text-center sm:text-left">
+                Menampilkan
+                <span class="font-semibold text-slate-700 dark:text-slate-300">{{ $academicYears->firstItem() ?? 0 }}</span>
+                -
+                <span class="font-semibold text-slate-700 dark:text-slate-300">{{ $academicYears->lastItem() ?? 0 }}</span>
+                dari
+                <span class="font-semibold text-slate-700 dark:text-slate-300">{{ $academicYears->total() ?? 0 }}</span>
+                data
+            </div>
+            <div class="w-full sm:w-auto flex justify-center sm:justify-end dark:text-slate-300">
+                {{ $academicYears->links() }}
+            </div>
+        </div>
+
+    </div>
+
+@endsection

@@ -1,0 +1,63 @@
+name: Community CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: community-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-verify:
+    name: PHP Lint, Routes, Views & Feature Tests (SQLite)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo, pdo_sqlite, openssl, intl, xml, ctype, json, bcmath
+          coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare CI environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          touch database/database.sqlite
+
+      - name: PHP Syntax Lint
+        run: |
+          find app config database routes tests -type f -name "*.php" -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+      - name: Verify Routes & Blade Views
+        run: |
+          php artisan route:list > /dev/null
+          php artisan view:cache
+          php artisan view:clear
+
+      - name: Verify Fresh SQLite Migration & Demo Seed
+        run: |
+          php artisan migrate:fresh --seed --force
+
+      - name: Run Automated Test Suite
+        run: |
+          php artisan test --testdox
+

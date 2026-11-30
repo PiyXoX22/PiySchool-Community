@@ -1,0 +1,40 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Allow: /forgot-password
+Allow: /about
+Allow: /contact
+Allow: /sayembara
+Allow: /hall-of-fame
+Allow: /terms
+Allow: /privacy
+Allow: /blog
+Allow: /blog/*
+Allow: /assets/
+Allow: /sequence/
+Allow: /favicon.ico
+Allow: /favicon*.png
+Allow: /apple-touch-icon.png
+Allow: /manifest.json
+Allow: /build/
+Allow: /storage/
+
+# Protect internal private dashboards & demo templates
+Disallow: /template*
+Disallow: /dashboard*
+Disallow: /academic*
+Disallow: /settings*
+Disallow: /cbt*
+Disallow: /bk*
+Disallow: /arsip*
+Disallow: /simaset*
+Disallow: /payroll*
+Disallow: /billing*
+Disallow: /cost-control*
+Disallow: /users*
+Disallow: /checkout*
+Disallow: /api*
+Disallow: /livewire*
+
+Sitemap: https://piyschool.my.id/sitemap.xml

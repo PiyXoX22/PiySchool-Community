@@ -1,0 +1,479 @@
+/* ==========================================================================
+   PIYSCHOOL ULTRA-DELIGHT MICRO-INTERACTIONS & ACCENT THEME ENGINE
+   Hardware-Accelerated Tactile Springs, 3D Hover Lifts, & Dynamic Accent Sync
+   ========================================================================== */
+
+:root,
+html[data-accent="blue"] {
+    --erp-accent: #2563eb;
+    --erp-accent-hover: #1d4ed8;
+    --erp-accent-light: #eff6ff;
+    --erp-accent-50: #eff6ff;
+    --erp-accent-rgb: 37, 99, 235;
+    --erp-accent-to: #06b6d4;
+}
+
+html[data-accent="indigo"] {
+    --erp-accent: #4f46e5;
+    --erp-accent-hover: #4338ca;
+    --erp-accent-light: #eef2ff;
+    --erp-accent-50: #eef2ff;
+    --erp-accent-rgb: 79, 70, 229;
+    --erp-accent-to: #a855f7;
+}
+
+html[data-accent="emerald"] {
+    --erp-accent: #059669;
+    --erp-accent-hover: #047857;
+    --erp-accent-light: #ecfdf5;
+    --erp-accent-50: #ecfdf5;
+    --erp-accent-rgb: 5, 150, 105;
+    --erp-accent-to: #14b8a6;
+}
+
+html[data-accent="amber"] {
+    --erp-accent: #d97706;
+    --erp-accent-hover: #b45309;
+    --erp-accent-light: #fffbeb;
+    --erp-accent-50: #fffbeb;
+    --erp-accent-rgb: 217, 119, 6;
+    --erp-accent-to: #f97316;
+}
+
+html[data-accent="rose"] {
+    --erp-accent: #e11d48;
+    --erp-accent-hover: #be123c;
+    --erp-accent-light: #fff1f2;
+    --erp-accent-50: #fff1f2;
+    --erp-accent-rgb: 225, 29, 72;
+    --erp-accent-to: #ec4899;
+}
+
+html[data-accent="mono"] {
+    --erp-accent: #0f172a;
+    --erp-accent-hover: #1e293b;
+    --erp-accent-light: #f1f5f9;
+    --erp-accent-50: #f1f5f9;
+    --erp-accent-rgb: 15, 23, 42;
+    --erp-accent-to: #64748b;
+}
+
+html.dark[data-accent="mono"] {
+    --erp-accent: #f8fafc;
+    --erp-accent-hover: #e2e8f0;
+    --erp-accent-light: #1e293b;
+    --erp-accent-50: #1e293b;
+    --erp-accent-rgb: 248, 250, 252;
+    --erp-accent-to: #94a3b8;
+}
+
+/* Primary, Buttons, Badges, Icons & Breadcrumb Dynamic Accent Utilities */
+.text-primary,
+.hover\:text-primary:hover,
+.text-accent,
+.link-accent {
+    color: var(--erp-accent) !important;
+}
+
+.text-accent-hover:hover,
+.link-accent:hover {
+    color: var(--erp-accent-hover) !important;
+}
+
+.bg-primary,
+.bg-accent,
+.btn-accent,
+.btn-dynamic-solid {
+    background-color: var(--erp-accent) !important;
+    color: #ffffff !important;
+}
+
+.bg-accent:hover,
+.btn-accent:hover,
+.btn-dynamic-solid:hover {
+    background-color: var(--erp-accent-hover) !important;
+}
+
+.bg-accent-soft,
+.btn-accent-soft,
+.btn-dynamic-soft,
+.icon-accent-box {
+    background-color: var(--erp-accent-50) !important;
+    color: var(--erp-accent) !important;
+}
+
+.btn-accent-soft,
+.btn-dynamic-soft {
+    border: 1px solid rgba(var(--erp-accent-rgb), 0.25) !important;
+}
+
+.btn-accent-soft:hover,
+.btn-dynamic-soft:hover {
+    background-color: rgba(var(--erp-accent-rgb), 0.18) !important;
+}
+
+html.dark .bg-accent-soft,
+html.dark .icon-accent-box {
+    background-color: rgba(var(--erp-accent-rgb), 0.15) !important;
+    color: var(--erp-accent) !important;
+}
+
+html.dark .btn-accent-soft,
+html.dark .btn-dynamic-soft {
+    background-color: rgba(var(--erp-accent-rgb), 0.15) !important;
+    color: var(--erp-accent) !important;
+    border-color: rgba(var(--erp-accent-rgb), 0.35) !important;
+}
+
+.badge-accent {
+    background-color: var(--erp-accent-50) !important;
+    color: var(--erp-accent) !important;
+    border: 1px solid rgba(var(--erp-accent-rgb), 0.25) !important;
+}
+
+html.dark .badge-accent {
+    background-color: rgba(var(--erp-accent-rgb), 0.15) !important;
+    color: var(--erp-accent) !important;
+    border-color: rgba(var(--erp-accent-rgb), 0.35) !important;
+}
+
+.border-primary,
+.border-accent {
+    border-color: var(--erp-accent) !important;
+}
+
+.border-accent-soft {
+    border-color: rgba(var(--erp-accent-rgb), 0.25) !important;
+}
+
+.accent-gradient {
+    background: linear-gradient(135deg, var(--erp-accent) 0%, var(--erp-accent-to) 100%) !important;
+    color: #ffffff !important;
+}
+
+.text-xxs {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+}
+
+/* Monochrome + Dark Mode readable text contrast on light accent buttons */
+html.dark[data-accent="mono"] .dark\:bg-slate-100.dark\:text-slate-900,
+html.dark[data-accent="mono"] .btn-accent,
+html.dark[data-accent="mono"] .btn-dynamic-solid {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+/* 1. Universal Tactile Click (Scale Press) — All Buttons & Action Links */
+button:not(:disabled),
+.btn:not(:disabled),
+a[role="button"],
+a[class*="rounded-xl"][class*="px-"],
+a[class*="rounded-2xl"][class*="px-"],
+a[class*="rounded-lg"][class*="px-"],
+input[type="submit"]:not(:disabled),
+input[type="button"]:not(:disabled),
+.interactive-click,
+.clickable-item {
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease !important;
+    position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active,
+.btn:not(:disabled):active,
+a[role="button"]:active,
+a[class*="rounded-xl"][class*="px-"]:active,
+a[class*="rounded-2xl"][class*="px-"]:active,
+a[class*="rounded-lg"][class*="px-"]:active,
+input[type="submit"]:not(:disabled):active,
+input[type="button"]:not(:disabled):active,
+.interactive-click:active,
+.clickable-item:active {
+    transform: scale(0.96) !important;
+}
+
+/* Micro Hover Lift for Buttons & Action Pills */
+button:not(:disabled):hover:not(:active),
+.btn:not(:disabled):hover:not(:active),
+a[role="button"]:hover:not(:active),
+a[class*="rounded-xl"][class*="px-"]:hover:not(:active),
+a[class*="rounded-2xl"][class*="px-"]:hover:not(:active),
+a[class*="rounded-lg"][class*="px-"]:hover:not(:active) {
+    transform: translateY(-1px);
+}
+
+/* 2. Universal Click Ripple Effect */
+.piy-ripple-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 10;
+}
+
+.piy-ripple-wave {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: piyRippleAnim 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 70%, transparent 100%);
+    pointer-events: none;
+}
+
+/* Accent-tinted ripple on light buttons */
+.btn-light .piy-ripple-wave,
+button.bg-white .piy-ripple-wave,
+button.bg-slate-50 .piy-ripple-wave,
+button.bg-slate-100 .piy-ripple-wave,
+a.bg-white .piy-ripple-wave,
+a.bg-slate-50 .piy-ripple-wave,
+a.bg-slate-100 .piy-ripple-wave {
+    background: radial-gradient(circle, rgba(var(--erp-accent-rgb), 0.25) 0%, rgba(var(--erp-accent-rgb), 0.05) 70%, transparent 100%);
+}
+
+@keyframes piyRippleAnim {
+    0% {
+        transform: scale(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3.5);
+        opacity: 0;
+    }
+}
+
+/* 3. Card & Stat Widget Hover Lift across all workspace panels */
+.hover-lift,
+.card,
+.stat-card,
+.dashboard-widget,
+.interactive-card,
+#app-main-content .grid > div[class*="rounded-2xl"][class*="border"],
+#app-main-content .grid > div[class*="rounded-3xl"][class*="border"] {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease !important;
+}
+
+.hover-lift:hover,
+.card:hover,
+.stat-card:hover,
+.dashboard-widget:hover,
+.interactive-card:hover,
+#app-main-content .grid > div[class*="rounded-2xl"][class*="border"]:hover,
+#app-main-content .grid > div[class*="rounded-3xl"][class*="border"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.10), 0 6px 12px -6px rgba(15, 23, 42, 0.06) !important;
+}
+
+html.dark .hover-lift:hover,
+html.dark .card:hover,
+html.dark .stat-card:hover,
+html.dark .dashboard-widget:hover,
+html.dark .interactive-card:hover,
+html.dark #app-main-content .grid > div[class*="rounded-2xl"][class*="border"]:hover,
+html.dark #app-main-content .grid > div[class*="rounded-3xl"][class*="border"]:hover {
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55), 0 8px 16px -6px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 4. Subtle Sheen Sweep effect on hover */
+.sheen-card {
+    position: relative;
+    overflow: hidden;
+}
+.sheen-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        60deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.06) 45%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.06) 55%,
+        transparent 65%
+    );
+    transform: translateX(-100%) rotate(25deg);
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 5;
+}
+.sheen-card:hover::after {
+    transform: translateX(100%) rotate(25deg);
+}
+
+/* 5. Inputs & Forms Micro-Interactions synced with Accent Color */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]),
+select,
+textarea {
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]):focus,
+select:focus,
+textarea:focus {
+    transform: translateY(-1px);
+    border-color: var(--erp-accent) !important;
+    box-shadow: 0 0 0 3px rgba(var(--erp-accent-rgb), 0.20), 0 3px 8px -2px rgba(var(--erp-accent-rgb), 0.12) !important;
+}
+
+/* Checkbox & Radio spring animation + dynamic accent color */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--erp-accent);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease !important;
+    cursor: pointer;
+}
+input[type="checkbox"]:active,
+input[type="radio"]:active {
+    transform: scale(0.85);
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    animation: checkboxPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkboxPop {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+/* 6. Table Row Micro-Highlight */
+table tbody tr {
+    transition: background-color 0.15s ease, transform 0.15s ease !important;
+    position: relative;
+}
+table tbody tr:hover {
+    background-color: rgba(241, 245, 249, 0.75) !important;
+}
+html.dark table tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.6) !important;
+}
+
+/* 7. Subtle Pulse Badge */
+@keyframes subtlePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.05); }
+}
+.animate-pulse-subtle {
+    animation: subtlePulse 2.8s infinite ease-in-out;
+}
+
+/* 8. Micro-Wiggle for Action Icons */
+.group:hover .group-hover-wiggle,
+.group:hover svg.group-hover-wiggle {
+    animation: iconWiggle 0.5s ease-in-out;
+}
+@keyframes iconWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+
+/* 9. Interactive Float / Magnetic Micro-Hover */
+.interactive-hover-float {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important;
+}
+.interactive-hover-float:hover {
+    transform: translateY(-2px) scale(1.01) !important;
+}
+
+/* 10. Sidebar Link Micro-Interactions */
+#sidebar-nav a,
+#sidebar-nav button {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+#sidebar-nav a:hover svg,
+#sidebar-nav button:hover svg:first-child {
+    transform: scale(1.12);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 11. Floating Scroll-to-Top Button (Dynamic Accent Sync) */
+body[data-no-back-to-top] #piy-back-to-top,
+.landing-page #piy-back-to-top {
+    display: none !important;
+}
+#piy-back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--erp-accent);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.85);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html.dark[data-accent="mono"] #piy-back-to-top {
+    color: #0f172a;
+}
+#piy-back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+#piy-back-to-top:hover {
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 8px 24px rgba(var(--erp-accent-rgb), 0.45);
+    background: var(--erp-accent-hover);
+}
+#piy-back-to-top:active {
+    transform: scale(0.92);
+}
+
+/* 12. Reading/Scroll Progress Bar (Dynamic Accent Sync) */
+#piy-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--erp-accent), var(--erp-accent-to));
+    width: 0%;
+    z-index: 100000;
+    pointer-events: none;
+    transition: width 0.1s linear;
+}
+
+/* 13. Dropdown Menu Spring Reveal */
+[x-show].dropdown-spring {
+    transform-origin: top right;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+/* 14. Badge Micro Bounce */
+.badge-pill,
+[class*="rounded-full"][class*="text-xs"],
+[class*="rounded-full"][class*="text-[11px]"],
+[class*="rounded-full"][class*="text-[10px]"] {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+.badge-pill:hover,
+[class*="rounded-full"][class*="text-xs"]:hover,
+[class*="rounded-full"][class*="text-[11px]"]:hover,
+[class*="rounded-full"][class*="text-[10px]"]:hover {
+    transform: scale(1.05);
+}

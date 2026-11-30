@@ -1,0 +1,36 @@
+# =========================================================================
+# PIYSCHOOL HARDENED ROOT .HTACCESS (DEPLOYMENT SECURITY)
+# =========================================================================
+
+# 1. Disable Directory Browsing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# 2. Block Direct Access to Sensitive Files (.env, git, composer, artisan, sql, logs, debug scripts)
+<IfModule mod_authz_core.c>
+    <FilesMatch "(^\.env|^\.git|composer\.(json|lock)|package\.(json|lock)|artisan|phpunit\.xml|routes\.json|schema\.json|\.sql$|\.sqlite$|\.log$|\.bak$|\.old$|\.md$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(^\.env|^\.git|composer\.(json|lock)|package\.(json|lock)|artisan|phpunit\.xml|routes\.json|schema\.json|\.sql$|\.sqlite$|\.log$|\.bak$|\.old$|\.md$)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# 3. Block Hidden Dotfiles & Dot-folders
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny access to any file/folder starting with dot (e.g. .env, .git)
+    RewriteRule (^\.|/\.) - [F,L]
+
+    # Block direct URL probing to sensitive names
+    RewriteRule ^(\.env.*|composer\..*|package\..*|artisan|phpunit\.xml|routes\.json|schema\.json|.*\.sql|.*\.log)$ - [F,L]
+
+    # If webroot is pointed to root instead of public/, route cleanly to public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
