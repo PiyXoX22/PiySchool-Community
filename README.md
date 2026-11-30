@@ -33,14 +33,74 @@
 
 ---
 
-## 2. Panduan Instalasi Cepat
+## 2. Tutorial Pemasangan (Instalasi)
+
+### Download Paket Siap Pakai (v1.0.0)
+Jika tidak ingin repot menjalankan `composer install`, unduh langsung paket ZIP siap pakai yang sudah berisi `vendor/`, `.env`, dan database SQLite demo (`SMA Nusantara Community`):
+- **Download ZIP Siap Pakai (v1.0.0):** [piyschool-community-v1.0.0.zip](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/piyschool-community-v1.0.0.zip)
+- **Verifikasi Checksum SHA-256:** [SHA256SUMS.txt](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/SHA256SUMS.txt)
 
 ### Prasyarat Sistem
-- **PHP 8.2+** dengan ekstensi `pdo_sqlite` / `pdo_mysql`, `mbstring`, `openssl`, `intl`, `xml`, `ctype`, `json`, `bcmath`, `gd` / `fileinfo`
-- **Composer 2.x**
-- **SQLite 3** (tercepat untuk uji coba/self-hosted kecil) atau **MySQL 8.0+ / MariaDB 10.6+**
+- **PHP 8.2+** dengan ekstensi aktif: `pdo_sqlite` (atau `pdo_mysql`), `mbstring`, `openssl`, `intl`, `xml`, `ctype`, `json`, `bcmath`, `fileinfo`, `gd`
+- **SQLite 3** (bawaan, langsung jalan) atau **MySQL 8.0+ / MariaDB 10.6+**
+- **Composer 2.x** *(hanya diperlukan jika instalasi dari `git clone` / source code)*
 
-### Langkah Instalasi (SQLite — Paling Cepat)
+---
+
+### Opsi A: Pemasangan Cepat Menggunakan ZIP Siap Pakai (Tanpa Composer)
+
+#### 1. Lokal Windows (Laragon / XAMPP / PHP CLI)
+1. Unduh dan ekstrak **`piyschool-community-v1.0.0.zip`** ke folder kerja Anda (contoh: `C:\laragon\www\piyschool-community` atau `C:\xampp\htdocs\piyschool-community`).
+2. Buka Terminal / PowerShell di dalam folder hasil ekstrak, lalu jalankan:
+   ```bash
+   php artisan storage:link
+   php artisan serve
+   ```
+3. Buka browser di **`http://127.0.0.1:8000`**.
+   Aplikasi akan **otomatis redirect ke `/login`** dan langsung siap digunakan dengan akun demo di bawah.
+
+> **Tips Laragon:** Klik kanan ikon Laragon → **Reload** lalu akses `http://piyschool-community.test` (pastikan Document Root mengarah ke folder `public/`).
+
+#### 2. Shared Hosting / cPanel (Tanpa SSH & Tanpa Composer)
+1. Masuk ke **cPanel → File Manager** dan unggah `piyschool-community-v1.0.0.zip` ke direktori root akun hosting (sejajar dengan `public_html`, misal `/home/username/piyschool`).
+2. Ekstrak file ZIP melalui File Manager.
+3. Pada menu **Domains** di cPanel, arahkan **Document Root** domain/subdomain sekolah Anda ke folder `public` di dalam hasil ekstrak:
+   ```text
+   /home/username/piyschool/piyschool-community-v1.0.0/public
+   ```
+4. Buka **Select PHP Version / MultiPHP Manager**, pilih **PHP 8.2 / 8.3**, dan pastikan ekstensi `pdo_sqlite` (atau `pdo_mysql`), `intl`, `fileinfo`, dan `gd` aktif.
+5. Edit file `.env` sesuai domain sekolah:
+   ```env
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://portal.sekolahanda.sch.id
+   ```
+6. Pastikan permission folder `storage/`, `bootstrap/cache/` (`755`) dan file `database/database.sqlite` (`664`) dapat ditulis.
+7. Buka domain Anda di browser — portal login langsung tampil.
+
+#### 3. VPS Linux (Ubuntu / Debian + Nginx)
+```bash
+# 1. Unduh dan ekstrak paket siap pakai
+cd /var/www
+sudo wget https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/piyschool-community-v1.0.0.zip
+sudo unzip piyschool-community-v1.0.0.zip
+sudo mv piyschool-community-v1.0.0 piyschool
+
+# 2. Atur hak akses direktori
+cd /var/www/piyschool
+sudo chown -R www-data:www-data storage bootstrap/cache database
+sudo chmod -R 775 storage bootstrap/cache database
+
+# 3. Buat APP_KEY unik baru, tautkan storage, dan optimasi cache
+sudo -u www-data php artisan key:generate --force
+sudo -u www-data php artisan storage:link
+sudo -u www-data php artisan optimize
+```
+Arahkan `root` virtual host Nginx/Apache ke `/var/www/piyschool/public` (contoh tersedia di `nginx.conf.example`).
+
+---
+
+### Opsi B: Pemasangan dari Source Code (`git clone` + Composer)
 
 ```bash
 # 1. Clone repositori
@@ -70,10 +130,12 @@ php artisan storage:link
 php artisan serve
 ```
 
-Buka browser di **`http://127.0.0.1:8000`**.
+Buka browser di **`http://127.0.0.1:8000`** (otomatis mengarah ke **`/login`**).
 
-### Menggunakan MySQL / MariaDB
-Edit file `.env` sebelum menjalankan `php artisan migrate --seed`:
+---
+
+### Menggunakan MySQL / MariaDB (Opsional)
+Jika ingin menggunakan **MySQL / MariaDB** alih-alih SQLite, buat database kosong terlebih dahulu lalu edit file `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -84,11 +146,17 @@ DB_USERNAME=root
 DB_PASSWORD=password_mysql_anda
 ```
 
-Lalu jalankan:
+Lalu jalankan migrasi & seeder:
 
 ```bash
-php artisan migrate --seed
+php artisan migrate:fresh --seed
 ```
+
+### Checklist Keamanan Produksi
+Sebelum dipakai secara resmi oleh sekolah:
+1. Jalankan `php artisan key:generate --force` untuk menghasilkan `APP_KEY` unik di server Anda.
+2. Pastikan `APP_ENV=production` dan `APP_DEBUG=false` pada `.env`.
+3. Ganti seluruh kata sandi akun demo atau nonaktifkan akun demo yang tidak diperlukan.
 
 ---
 
