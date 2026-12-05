@@ -1,5 +1,5 @@
 ; Inno Setup Script for PiySchool Community Edition v1.0.0
-; Odoo-Community-style 1-click self-contained Windows Installer (PHP 8.2 + Laravel 12 + SQLite)
+; Modern Odoo-Community-style 1-click self-contained Windows Installer (PHP 8.2 + Laravel 12 + SQLite)
 
 #define MyAppName "PiySchool Community"
 #define MyAppVersion "1.0.0"
@@ -12,6 +12,9 @@
 #endif
 #ifndef OutputDirPath
   #define OutputDirPath "dist"
+#endif
+#ifndef AssetsDir
+  #define AssetsDir "assets"
 #endif
 
 [Setup]
@@ -29,19 +32,29 @@ AllowNoIcons=yes
 LicenseFile={#StageDir}\app\LICENSE
 OutputDir={#OutputDirPath}
 OutputBaseFilename=PiySchool-Community-Setup-v{#MyAppVersion}
-SetupIconFile={#StageDir}\app\public\favicon.ico
+SetupIconFile={#AssetsDir}\piyschool.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
+WizardImageFile={#AssetsDir}\wizard-sidebar.bmp
+WizardSmallImageFile={#AssetsDir}\wizard-header.bmp
+WizardImageStretch=yes
+WizardStyle=modern
+DisableWelcomePage=no
+DisableProgramGroupPage=yes
 Compression=lzma2/normal
 SolidCompression=yes
-WizardStyle=modern
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-DisableProgramGroupPage=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Messages]
+WelcomeLabel1=Selamat Datang di Installer [name]
+WelcomeLabel2=Wizard ini akan memasang [name/ver] lengkap dengan runtime PHP 8.2 portabel, database SQLite siap pakai, dan Panel Kontrol modern di komputer Anda.%n%nAnda tidak perlu menginstal XAMPP, Laragon, atau Composer.%n%nKlik Next untuk melanjutkan instalasi.
+FinishedHeadingLabel=Pemasangan [name] Selesai!
+FinishedLabel=PiySchool Community Edition berhasil terpasang dan siap digunakan.%n%nKlik Finish untuk membuka Control Center dan otomatis menampilkan halaman login di browser Anda.
 
 [Tasks]
 Name: "desktopicon"; Description: "Buat shortcut PiySchool Community di Desktop"; GroupDescription: "Shortcut & Startup:"; Flags: checkedonce
@@ -62,7 +75,7 @@ Name: "{userstartup}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDi
 Filename: "{app}\runtime\php\php.exe"; Parameters: "-c ""{app}\runtime\php\php.ini"" ""{app}\app\artisan"" key:generate --force"; WorkingDir: "{app}\app"; StatusMsg: "Membuat kunci enkripsi unik aplikasi (APP_KEY)..."; Flags: runhidden waituntilterminated
 Filename: "{app}\runtime\php\php.exe"; Parameters: "-c ""{app}\runtime\php\php.ini"" ""{app}\app\artisan"" storage:link"; WorkingDir: "{app}\app"; StatusMsg: "Menautkan direktori storage publik..."; Flags: runhidden waituntilterminated
 Filename: "{app}\runtime\php\php.exe"; Parameters: "-c ""{app}\runtime\php\php.ini"" ""{app}\app\artisan"" optimize:clear"; WorkingDir: "{app}\app"; StatusMsg: "Menyiapkan cache aplikasi..."; Flags: runhidden waituntilterminated
-Filename: "{app}\{#MyAppExeName}"; Description: "Jalankan {#MyAppName} sekarang dan buka di browser"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Jalankan {#MyAppName} sekarang dan buka portal di browser"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 Filename: "{app}\{#MyAppExeName}"; Parameters: "--stop"; RunOnceId: "StopPiySchoolBeforeUninstall"; Flags: runhidden waituntilterminated
@@ -82,11 +95,11 @@ begin
   // Odoo-style Configuration Page: Local Server Port
   ConfigPage := CreateInputQueryPage(
     wpSelectDir,
-    'Konfigurasi Server PiySchool Community',
+    'Konfigurasi Server Lokal',
     'Atur port server lokal yang akan digunakan PiySchool Community.',
-    'Biarkan nilai bawaan (8000) jika Anda tidak yakin. PiySchool akan otomatis mencari port kosong bila port sudah terpakai.'
+    'Biarkan nilai bawaan (8000) jika Anda tidak yakin. Anda juga dapat mengubah port ini kapan saja melalui Control Center PiySchool.'
   );
-  ConfigPage.Add('Port Server Lokal (contoh: 8000):', False);
+  ConfigPage.Add('Port Server Lokal (1024 - 65535):', False);
   ConfigPage.Values[0] := '8000';
 end;
 
@@ -106,6 +119,24 @@ begin
   end;
 end;
 
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
+  MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
+var
+  PortVal: String;
+begin
+  PortVal := Trim(ConfigPage.Values[0]);
+  if PortVal = '' then PortVal := '8000';
+
+  Result := '';
+  if MemoDirInfo <> '' then
+    Result := Result + MemoDirInfo + NewLine + NewLine;
+  Result := Result + 'Konfigurasi Server Lokal:' + NewLine +
+    Space + 'URL Portal: http://127.0.0.1:' + PortVal + '/login' + NewLine +
+    Space + 'Runtime Bawaan: PHP 8.2.29 NTS (x64) + Laravel 12 + SQLite 3' + NewLine + NewLine;
+  if MemoTasksInfo <> '' then
+    Result := Result + MemoTasksInfo + NewLine;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   PortVal: String;
@@ -120,4 +151,3 @@ begin
     SaveStringToFile(ExpandConstant('{app}\piyschool.ini'), IniContent, False);
   end;
 end;
-

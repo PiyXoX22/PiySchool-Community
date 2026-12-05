@@ -43,9 +43,13 @@ New-Item -ItemType Directory -Path (Join-Path $StageDir 'app') -Force | Out-Null
 New-Item -ItemType Directory -Path $OutDir -Force | Out-Null
 
 Write-Output '=== 1. Compiling native Windows GUI Launcher (PiySchool.exe) ==='
+$AssetsDir = Join-Path $RepoRoot 'installer\assets'
+$IconFile = Join-Path $AssetsDir 'piyschool.ico'
+if (-not (Test-Path $IconFile)) {
+    & (Join-Path $RepoRoot 'installer\generate-assets.ps1')
+}
 $LauncherOut = Join-Path $StageDir 'PiySchool.exe'
 $LauncherSrc = Join-Path $RepoRoot 'installer\PiySchoolLauncher.cs'
-$IconFile = Join-Path $RepoRoot 'public\favicon.ico'
 
 & $CscExe /nologo /target:winexe /optimize+ "/win32icon:$IconFile" "/out:$LauncherOut" `
     /reference:System.Windows.Forms.dll /reference:System.Drawing.dll $LauncherSrc
@@ -111,7 +115,7 @@ if ($LASTEXITCODE -ne 0) { throw "Staged Laravel artisan failed to boot" }
 
 Write-Output '=== 5. Compiling Inno Setup Installer EXE ==='
 $IssFile = Join-Path $RepoRoot 'installer\piyschool-community.iss'
-& $IsccPath "/DStageDir=$StageDir" "/DOutputDirPath=$OutDir" $IssFile
+& $IsccPath "/DStageDir=$StageDir" "/DOutputDirPath=$OutDir" "/DAssetsDir=$AssetsDir" $IssFile
 if ($LASTEXITCODE -ne 0) { throw "ISCC.exe failed with exit code $LASTEXITCODE" }
 
 $ExeFile = Join-Path $OutDir 'PiySchool-Community-Setup-v1.0.0.exe'

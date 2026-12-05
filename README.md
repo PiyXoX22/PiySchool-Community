@@ -37,8 +37,8 @@
 
 ### Download Rilis Resmi (v1.0.0)
 Pilih paket yang paling sesuai dengan kebutuhan Anda:
-- **Installer Windows 1-Klik (`.exe`, 51,18 MB — Paling Mudah):** [PiySchool-Community-Setup-v1.0.0.exe](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/PiySchool-Community-Setup-v1.0.0.exe)
-  *Sudah termasuk wizard instalasi bergaya Odoo Community, runtime PHP 8.2 portabel bawaan (tanpa perlu install XAMPP/Laragon/Composer), database SQLite + data demo siap pakai, launcher GUI + System Tray (`PiySchool.exe`), dan uninstaller resmi Windows.*
+- **Installer Windows 1-Klik (`.exe`, 51,25 MB — Paling Mudah):** [PiySchool-Community-Setup-v1.0.0.exe](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/PiySchool-Community-Setup-v1.0.0.exe)
+  *Sudah termasuk wizard instalasi modern bergaya Odoo Community (icon & banner HiDPI), runtime PHP 8.2 portabel bawaan (tanpa perlu install XAMPP/Laragon/Composer), database SQLite + data demo siap pakai, Control Center GUI modern + System Tray + edit port & live server log (`PiySchool.exe`), dan uninstaller resmi Windows.*
 - **Paket ZIP Siap Pakai (44,22 MB — Windows / Linux / macOS / cPanel):** [piyschool-community-v1.0.0.zip](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/piyschool-community-v1.0.0.zip)
 - **Verifikasi Checksum SHA-256:** [SHA256SUMS.txt](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/SHA256SUMS.txt)
 
