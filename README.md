@@ -35,19 +35,44 @@
 
 ## 2. Tutorial Pemasangan (Instalasi)
 
-### Download Paket Siap Pakai (v1.0.0)
-Jika tidak ingin repot menjalankan `composer install`, unduh langsung paket ZIP siap pakai yang sudah berisi `vendor/`, `.env`, dan database SQLite demo (`SMA Nusantara Community`):
-- **Download ZIP Siap Pakai (v1.0.0):** [piyschool-community-v1.0.0.zip](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/piyschool-community-v1.0.0.zip)
+### Download Rilis Resmi (v1.0.0)
+Pilih paket yang paling sesuai dengan kebutuhan Anda:
+- **Installer Windows 1-Klik (`.exe`, 51,18 MB — Paling Mudah):** [PiySchool-Community-Setup-v1.0.0.exe](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/PiySchool-Community-Setup-v1.0.0.exe)
+  *Sudah termasuk wizard instalasi bergaya Odoo Community, runtime PHP 8.2 portabel bawaan (tanpa perlu install XAMPP/Laragon/Composer), database SQLite + data demo siap pakai, launcher GUI + System Tray (`PiySchool.exe`), dan uninstaller resmi Windows.*
+- **Paket ZIP Siap Pakai (44,22 MB — Windows / Linux / macOS / cPanel):** [piyschool-community-v1.0.0.zip](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/piyschool-community-v1.0.0.zip)
 - **Verifikasi Checksum SHA-256:** [SHA256SUMS.txt](https://github.com/PiyXoX22/PiySchool-Community/releases/download/v1.0.0/SHA256SUMS.txt)
 
-### Prasyarat Sistem
+---
+
+### Opsi 1: Installer Windows 1-Klik (`.exe` Bergaya Odoo Community — Rekomendasi)
+
+Cocok untuk pengguna Windows 10/11 (64-bit) yang ingin langsung memakai PiySchool Community **tanpa instalasi PHP, Laragon, XAMPP, atau Composer**.
+
+1. Unduh **`PiySchool-Community-Setup-v1.0.0.exe`** dari link di atas.
+2. Klik dua kali file `.exe` untuk membuka **Wizard Instalasi PiySchool Community**:
+   - **License Agreement:** Setujui lisensi GNU AGPL-3.0.
+   - **Destination Folder:** Pilih folder instalasi (default: `%LOCALAPPDATA%\PiySchool Community`, tidak butuh hak Administrator).
+   - **Konfigurasi Server Lokal:** Tentukan port server lokal (default: `8000`).
+   - **Additional Tasks:** Pilih pembuatan pintasan **Desktop** dan opsi **jalankan otomatis saat Windows menyala** (opsional).
+3. Klik **Install** — installer akan mengekstrak runtime PHP 8.2 + aplikasi + database demo, lalu secara otomatis menjalankan `key:generate`, `storage:link`, dan pembersihan cache.
+4. Klik **Finish** dengan centang **Jalankan PiySchool Community sekarang** aktif.
+5. **Panel Kontrol `PiySchool.exe`** akan menyalakan server lokal secara senyap di latar belakang (tanpa jendela CMD hitam), tampil di **System Tray**, dan otomatis membuka browser ke **`http://127.0.0.1:8000/login`**.
+6. Untuk menghapus aplikasi kapan saja, gunakan **Settings → Apps → Installed apps → PiySchool Community → Uninstall** (server akan dihentikan otomatis sebelum file dihapus).
+
+> **Catatan Windows SmartScreen:** Karena installer open-source ini belum ditandatangani sertifikat berbayar (EV Code Signing), Windows mungkin menampilkan peringatan *"Windows protected your PC"*. Klik **More info** → **Run anyway**.
+
+> **Build Installer Sendiri (Developer):** Seluruh skrip pembangun installer tersedia di folder [`installer/`](installer/) (`PiySchoolLauncher.cs`, `piyschool-community.iss`, `build-installer.ps1`).
+
+---
+
+### Prasyarat Sistem (Untuk Opsi ZIP & Source Code)
 - **PHP 8.2+** dengan ekstensi aktif: `pdo_sqlite` (atau `pdo_mysql`), `mbstring`, `openssl`, `intl`, `xml`, `ctype`, `json`, `bcmath`, `fileinfo`, `gd`
 - **SQLite 3** (bawaan, langsung jalan) atau **MySQL 8.0+ / MariaDB 10.6+**
 - **Composer 2.x** *(hanya diperlukan jika instalasi dari `git clone` / source code)*
 
 ---
 
-### Opsi A: Pemasangan Cepat Menggunakan ZIP Siap Pakai (Tanpa Composer)
+### Opsi 2: Pemasangan Cepat Menggunakan ZIP Siap Pakai (Tanpa Composer)
 
 #### 1. Lokal Windows (Laragon / XAMPP / PHP CLI)
 1. Unduh dan ekstrak **`piyschool-community-v1.0.0.zip`** ke folder kerja Anda (contoh: `C:\laragon\www\piyschool-community` atau `C:\xampp\htdocs\piyschool-community`).
@@ -100,7 +125,7 @@ Arahkan `root` virtual host Nginx/Apache ke `/var/www/piyschool/public` (contoh 
 
 ---
 
-### Opsi B: Pemasangan dari Source Code (`git clone` + Composer)
+### Opsi 3: Pemasangan dari Source Code (`git clone` + Composer)
 
 ```bash
 # 1. Clone repositori
